@@ -1,6 +1,6 @@
 # Replication files: pension and tax reform in OG-Japan
 
-Scripts and sources for the working paper by Ari Lodha on pension and tax reform in OG-Japan, an open-source
+Scripts and sources for the working paper by Arihant Lodha on pension and tax reform in OG-Japan, an open-source
 overlapping-generations model of Japan built on OG-Core.
 
 - `paper/`: LaTeX source, generated numbers, tables and figure, and the PDF.
