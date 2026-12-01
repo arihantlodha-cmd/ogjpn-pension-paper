@@ -1,0 +1,38 @@
+\section{Calibration and validation}\label{sec:calibration}
+
+Table~\ref{tab:calib} lists the main parameters. Each is documented with its source in the OG-Japan repository; we
+summarise the choices that matter most here.
+
+\paragraph{Demographics.} Fertility, mortality and immigration rates for Japan come from the United Nations World
+Population Prospects (country code 392), through OG-Core's demographic module.
+
+\paragraph{Pensions.} OG-Core computes a pension benefit from average indexed monthly earnings with a schedule of
+bracket rates. We set it to reproduce Japan's two tiers. The basic pension, 66{,}250 yen a month in fiscal 2023
+\citep{jpsbasic2023}, is the floor. Above it, the earnings-related employees' pension accrues at 5.481 per thousand of earnings per month of
+coverage, which over a 40-year career is 21.9 percent of average earnings; we use 21.9 percent as the bracket rate and
+place the bend point where the two schedules meet (Table~\ref{tab:calib}). Above the bend point the schedule equals
+Japan's formula exactly. The model's currency unit is anchored to yen through mean salary, 4.595 million yen in 2023
+\citep{ntaminkan2023}.
+
+\paragraph{Taxes.} The labor income tax is fitted to National Tax Agency data on tax paid by salary bracket in 2023.
+Capital income is taxed at an effective rate of 5.7 percent: the statutory 20.315 percent rate on interest, dividends
+and investment-trust income, applied to household property income including owner-occupied housing in the national
+accounts. The pension payroll tax is 18.3 percent, and other social insurance contributions are included. The
+consumption tax is 10 percent.
+
+\paragraph{Macroeconomy.} The capital share is 0.43 (Penn World Table), long-run productivity growth 0.8 percent and
+the debt ratio 2.0 times GDP, which is the maximum OG-Core allows for the starting ratio; Japan's gross debt is about
+2.14 times GDP.
+
+\input{generated/tab_calib}
+
+\paragraph{Validation.} Table~\ref{tab:valid} compares the model with Japan. None of the comparisons except the debt
+ratio was a calibration target. The model reproduces the pension bill in the first year of the transition (\num{basePenTZero}
+percent of GDP against 10.4 percent in the 2022 budget; \citealp{mhlwbenefits}) and has tax revenue of \num{defRevPct} percent of GDP against 34.4 percent \citep{oecdrev2024}. It
+overstates consumption (\num{defCYPct} against about 53 to 55 percent of GDP; \citealp{wbcons}). Section~\ref{sec:limitations}
+discusses why and what it implies. The steady-state interest rate, \num{defRPct} percent, is well above the 10-year
+government bond yield (0.7 percent in March 2024 and 1.5 percent in March 2025; \citealp{mofjgb}), the closest observed
+rate, although the model's rate is a return on all capital rather than on safe government debt. The capital-output ratio, \num{defKY}, is below the Penn World Table
+value of about 5.4 \citep{pwtfred}; in the steady state it equals $\gamma/(r+\delta)$, so with the capital share fixed
+at its measured value it is pinned down by the interest rate and depreciation.
+\input{generated/tab_valid}

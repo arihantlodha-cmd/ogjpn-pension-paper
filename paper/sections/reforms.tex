@@ -1,0 +1,148 @@
+\section{Three reforms}\label{sec:reforms}
+
+We study the three levers in Japan's pension debate: a later pension age, a higher consumption tax and lower pension
+benefits. Each reform starts in 2025 and is permanent. The consumption tax and benefit
+changes apply to everyone at once. A later pension age applies only to people not yet drawing a pension in 2025, so
+pensions already in payment continue (Section~\ref{sec:pensioners} shows what changes without this protection). We solve the transition from today's population and debt for
+the baseline and for each reform, and report differences from the baseline path. Because both paths share the same
+calibration and the same approximation errors, the differences are more reliable than the levels.
+
+In the baseline, public pension outlays are \num{basePenTZero} percent of GDP in the first year and rise to
+\num{basePenTTwenty} percent after 20 years as the population ages further. Debt falls from 2.0 to
+\num{baseDebtTTwenty} times GDP over the same 20 years, because government purchases are held at a fixed share of GDP
+while the pension bill is still below its long-run level. Table~\ref{tab:tpi} reports each reform at three horizons, and Figure~\ref{fig:paths} shows the paths.
+
+\input{generated/tab_tpi}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{generated/fig_paths.pdf}
+\caption{Pension outlays and government debt along the transition. The vertical line marks year 20, when OG-Core's
+closure rule starts returning debt to its target. Source: OG-Japan transition-path solutions.}\label{fig:paths}
+\end{figure}
+
+\subsection{A later pension age}
+Raising the claiming age from 65 to 70 for those not yet drawing a pension saves nothing in the first year: no one's
+eligibility has changed yet, and the bill is in fact slightly higher, \num{ageSeventyPenReformT0} against
+\num{ageSeventyPenBaseT0} percent of GDP (Section~\ref{sec:pensioners} explains why). The saving then builds as new
+cohorts wait longer: after 10 years the bill is \num{ageSeventyPenReformT10} percent of GDP against
+\num{ageSeventyPenBaseT10}, and after 20 years \num{ageSeventyPenReformT20} against \num{ageSeventyPenBaseT20}.
+People work longer, so labor is \num{ageSeventyLT20Abs} percent higher after 20 years, and consumption is
+\num{ageSeventyCT20Abs} percent lower.
+
+Capital is \num{ageSeventyKT20Abs} percent higher after 20 years, but at that point not because households save more:
+household wealth is \num{ageSeventyBTTAbs} percent lower than in the baseline. It is slightly higher in the first years (up to
+\num{wealthEarlyMax} percent, through year \num{wealthEarlyLastYear}) and lower after. The change differs by age. Wealth per person is
+higher up to age \num{wealthLastUpAge}, as people work and earn for longer, and lower from then until about age
+\num{wealthTurnUpAge}, most of all at age \num{wealthMinAge} (\num{wealthMinPctAbs} percent lower). People aged 70 and over hold \num{wealthShareSeventyPlus}
+percent of household wealth, and their lower wealth accounts for the fall: it subtracts \num{wealthContribSeventyPlusAbs}
+points from total household wealth, against \num{wealthContribUnderSixtyFive} points added by people under 65. A
+plausible reading, which we have not tested separately, is that cohorts not yet drawing a pension in 2025 run down savings
+to cover the years before their pension starts and so carry less wealth into old age.
+
+In the model, the extra capital comes from the government. Purchases are held at a fixed share of GDP for 20 years, so
+the money the reform saves lowers debt, to \num{ageSeventyDebtReformTT} times GDP at year 20 against
+\num{ageSeventyDebtBaseTT} in the baseline, and lower debt leaves more of households' saving for private capital. This
+channel follows from the fiscal closure (Section~\ref{sec:limitations}). Once the closure rule returns debt to its
+target, capital ends \num{ageSeventyKEndAbs} percent below the baseline, as in the steady-state comparison of
+Section~\ref{sec:robustness}. A move to age 68 has the same pattern; its saving on pensions at year 20 is \num{ageRatioPct} percent of the
+age-70 saving.
+
+\subsection{A higher consumption tax}
+Raising the consumption tax from 10 to 12 percent raises revenue by \num{ctaxTwelveRevDiffT0} points of GDP in the
+first year, and consumption is \num{ctaxTwelveCT0Abs} percent lower on impact. In the model, the extra revenue lowers debt
+during the first 20 years (\num{ctaxTwelveDebtReformTT} times GDP at year 20 against \num{ctaxTwelveDebtBaseTT}), and capital
+is \num{ctaxTwelveKT20Abs} percent higher at year 20 while household wealth is \num{ctaxTwelveBTTAbs} percent lower.
+A rise to 15 percent has larger effects of the same kind (Table~\ref{tab:tpi}). Because the model's consumption share is too high, it
+overstates the revenue from each point of consumption tax by about \num{ctaxOverPct} percent
+(Section~\ref{sec:limitations}).
+
+\subsection{Lower pension benefits}
+Cutting the replacement rate by 10 percent lowers the pension bill from \num{rrNinetyPenBaseT0} to
+\num{rrNinetyPenReformT0} percent of GDP in the first year and from \num{rrNinetyPenBaseT20} to
+\num{rrNinetyPenReformT20} after 20 years. Labor is \num{rrNinetyLT20Abs} percent higher at year 20 as people work
+more to make up for lower retirement income. A 20 percent cut has \num{rrRatio} times the pension saving of the 10 percent cut at year 20.
+
+\subsection{What if the government spends the savings?}\label{sec:closure}
+The results above assume that in the first 20 years the government keeps its purchases at a fixed share of GDP, so that
+what a reform saves or raises pays down debt. We solve the baseline and three reforms again with OG-Core's closure rule
+applying from the second year, so that purchases move to steer debt to its target and the fiscal gain is spent. The rule
+applies to the baseline too: its purchases rise from \num{clBaseGTZero} percent of GDP in the first year to
+\num{clBaseGTOne} in the second and \num{clBaseGTTen} after 10 years, and its debt stays near
+\num{clBaseDebtYTwenty} times GDP, against \num{defBaseDebtYTwenty} after 20 years under the first rule. Each closure's
+reforms are compared with that closure's own baseline. Table~\ref{tab:closure} compares the two.
+
+\input{generated/tab_closure}
+
+Much of the transition gain in output and capital comes from debt reduction. Ten years after the pension age rises,
+output is \num{ageSeventyYT10} percent above the baseline when the savings cut debt and \num{clageSeventyYT10} percent
+when they are spent. After 20 years the figures are \num{ageSeventyYT20} and \num{clageSeventyYT20} percent, and
+capital is \num{ageSeventyKT20} percent higher in the first case but \num{clageSeventyKT20Abs} percent lower in the
+second. The other two reforms show the same pattern at year 20. Year 20 flatters the first case. The gain is at its largest around then, and under that rule it is also the first year in which
+purchases start to adjust: purchases in the pension-age reform are already \num{ageSeventyGDiffTT} points of
+GDP above the baseline that year, as the government starts to bring debt back to its target. By year 30 the output gain
+is \num{ageSeventyYTThirty} percent, and at the end of the path the two closures give nearly the same result (output
+\num{ageSeventyYEnd} and \num{clageSeventyYEnd} percent). When the savings are spent, labor is still
+\num{clageSeventyLT20} percent higher at year 20, purchases are higher than in that closure's baseline by
+\num{clageSeventyGDiffT20} points of GDP, and consumption is \num{clageSeventyCT20Abs} percent lower, against
+\num{ageSeventyCT20Abs} percent under the first rule. The model places no value on government purchases to households,
+so the consumption figures are not a full measure of welfare under either choice.
+
+\subsection{Pensions already in payment}\label{sec:pensioners}
+Two features of the pension-age results need explaining. First, protection of current pensioners matters a great deal
+early on. If the new age of 70 applied at once to everyone, people below it who were already drawing a pension would
+lose it until they reached 70. The first-year bill would then be \num{imageSeventyPenReformT0} percent of GDP,
+consumption \num{imageSeventyCT0Abs} percent lower on impact and output \num{imageSeventyYT20} percent higher at
+year 20, against \num{ageSeventyYT20} percent with protection. Second, in OG-Core's formula each benefit is a fixed
+multiple of the current wage, and the multiple is computed from the scenario's own steady-state earnings. Longer working
+lives raise it, by \num{ageSeventyThetaMin} to \num{ageSeventyThetaMax} percent across income groups for the age-70
+reform, and the model applies the higher figure to people already retired too. That is why the bill rises slightly in
+the first year, and it is a property of the model rather than of any proposed law. Solving the age-70 reform again with
+the multiple held approximately at its baseline value gives a first-year bill of \num{thPenReformT0} percent of GDP, a bill of
+\num{thPenReformT20} percent at year 20 and output \num{thYT20} percent higher at year 20. The rise also matters in the long run: in the steady state at default settings, the age-70
+reform lowers the pension bill by \num{ssMultPenSave} points of GDP, and by \num{ssHeldPenSave} points with the multiple
+approximately held. The long-run ranges quoted in this paper include the rise. The age-68 reform raises it by
+\num{ageSixtyEightThetaMin} to \num{ageSixtyEightThetaMax} percent, and the consumption tax and benefit cuts move it by
+less than one percent.
+
+\subsection{A baseline with the macroeconomic slide}\label{sec:slide}
+The central baseline keeps the replacement rate fixed, so its pension bill rises from \num{basePenTZero} to
+\num{basePenTTwenty} percent of GDP in 20 years. The 2024 actuarial valuation, which applies the macroeconomic slide,
+shows a smaller rise or none: in the case that projects the past 30 years, public pension benefit costs go from about
+9.1 percent of GDP in fiscal 2025 to about 10.3 percent around 2045 (read from its chart), and in the case of a shift
+to a growing economy they fall to 8.7 percent in 2035 before reaching 10.0 percent in 2070
+\citep{mhlwgdpratio2024}. An earlier outlook of 2018 had pension benefits roughly flat to 2040
+\citep{mhlwoutlook2018}. Definitions and years differ from the model's, but the central baseline's rise is larger than
+any of these. We therefore approximate the slide as a uniform factor on all benefits that falls linearly
+from one in 2025 to $50.4/61.2$ in 2057 and then holds, following the 2024 valuation's case that projects the past 30
+years \citep{mhlw2024}. The real adjustment falls mainly on the basic pension and depends on prices and wages, so this
+is a rough version. With it, the baseline pension bill is \num{slBasePenTTwenty} percent of GDP after 20 years and
+\num{slBasePenTThirtyTwo} percent after 32, when the trimming ends, against \num{basePenTThirtyTwo} percent without it.
+
+Solving the pension age of 70, the 12 percent consumption tax and the 10 percent benefit cut against this baseline
+moves output little. Output at year 20 is \num{slAgeYTT}, \num{slCtaxYTT} and \num{slRrYTT} percent above the slide baseline,
+against \num{ageSeventyYT20}, \num{ctaxTwelveYT20} and \num{rrNinetyYT20} percent in the central runs. The 20-year budget
+ratios of Section~\ref{sec:levers} are \num{slAgePV}, \num{slCtaxPV} and \num{slRrPV}, in the same order. The pension saving is smaller, however: for the pension age of 70 it is \num{slAgePenDiffTTAbs} points of GDP at year 20,
+against \num{ageSeventyPenDiffT20Abs} in the central runs, and \num{slSSPenSave} against \num{ssMultPenSave} points in
+the long run, which is below the range across parameter settings quoted elsewhere in this paper. Over the 20 years from
+2025 the slide baseline's pension bill rises by less than the 2024 valuation's past-30-years case and the central
+baseline's by more. Only three of the six reforms were solved against this baseline, and neither the spending rule nor
+the parameter sensitivity was repeated.
+
+\subsection{Comparing the levers}\label{sec:levers}
+One way to compare the reforms is to ask how much each improves the budget for a given loss of household consumption.
+We add up, over the first 20 years and discounting at 2 percent a year, the budget improvement (revenue gained plus
+pension spending saved, in points of GDP) and the loss of consumption (in percent), and divide the first by the
+second. The first year alone would mislead, because a protected pension-age reform has not yet saved anything. The
+ratio is \num{ageSeventyPVTwenty} for the pension age of 70 (\num{thPVTwenty} with the benefit multiple held),
+\num{rrNinetyPVTwenty} for the 10 percent benefit cut and \num{ctaxTwelvePVTwenty} for the 12 percent consumption
+tax. Over 50 years the figures are \num{ageSeventyPVFifty}, \num{rrNinetyPVFifty} and \num{ctaxTwelvePVFifty}. On
+this measure both pension reforms do more for the budget per unit of consumption given up than the consumption tax. The model's consumption share is too high, and we do not know how
+correcting it would change this comparison. Under the spending rule
+the 20-year ratios are \num{clageSeventyPVTwenty}, \num{clrrNinetyPVTwenty} and \num{clctaxTwelvePVTwenty}: lower,
+in the same order.
+
+This comparison has clear limits. It says nothing about who bears the cost: the
+consumption tax falls on everyone who consumes, including today's retirees, while a later pension age and lower
+benefits fall on current and future retirees. And it depends on the fiscal closure, since the consumption effects
+partly reflect what the government does with the money. We report it as one input to a choice that also involves
+fairness across generations, which the model can describe but not settle.

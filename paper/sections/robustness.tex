@@ -1,0 +1,24 @@
+\section{Robustness}\label{sec:robustness}
+
+Several parameters that shape the results are uncertain for Japan. We move eight of them one at a time to a low and a
+high value and re-solve the baseline steady state and three reforms each time: the discount factor $\beta$ (0.94,
+0.98), the Frisch elasticity of labor supply (0.25, 0.6), risk aversion $\sigma$ (1.25, 2.0), the capital share
+$\gamma$ (0.38, 0.48), productivity growth (0, 1.5 percent), depreciation (0.04, 0.07), the steady-state debt ratio
+(1.5, 2.5) and the generosity of the baseline pension (benefits 10 percent lower or higher). All
+\num{ssSettings} baselines and \num{ssReformRuns} reform solutions converge. With $\sigma=2.0$, the highest value
+OG-Core allows, government purchases in the baseline are negative, so we report the ranges below without that setting, over the remaining \num{ssCredSettings}. Including it,
+the largest pension saving from age 70 is \num{ssAgeSeventyPenCutHiAll} points.
+
+Table~\ref{tab:robust} summarises the results. The fiscal effects are stable. Raising the pension age to 70 lowers the
+long-run pension bill by between \num{ssAgeSeventyPenCutLo} and \num{ssAgeSeventyPenCutHi} points of GDP; a 10 percent cut
+in the replacement rate lowers it by between \num{ssRrNinetyPenCutLo} and \num{ssRrNinetyPenCutHi} points; and a consumption
+tax of 12 percent raises revenue by between \num{ssCtaxTwelveRevMin} and \num{ssCtaxTwelveRevMax} points. Labor rises
+and consumption falls under every reform and every setting.
+
+Long-run output is not stable. Its change ranges from \num{ssAgeSeventyYMin} to \num{ssAgeSeventyYMax} percent for the
+pension age, from \num{ssCtaxTwelveYMin} to \num{ssCtaxTwelveYMax} percent for the consumption tax, and from
+\num{ssRrNinetyYMin} to \num{ssRrNinetyYMax} percent for the replacement-rate cut. The sign depends mostly on the Frisch
+elasticity and on risk aversion. We therefore describe the reforms as roughly neutral for long-run output and do not
+claim that they raise it.
+
+\input{generated/tab_robust}

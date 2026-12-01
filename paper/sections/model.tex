@@ -1,0 +1,32 @@
+\section{Model}\label{sec:model}
+
+OG-Japan is a country calibration of OG-Core \citep{ogcore}, an open-source dynamic general-equilibrium
+overlapping-generations model in the tradition of \citet{auerbachkotlikoff1987}. OG-Core is maintained as a shared
+engine; country models such as OG-Japan supply the data and parameters. This section summarises the parts of the model
+that matter for the reforms studied here. The full equations are in the OG-Core documentation, and every OG-Japan
+calibration choice is documented, with sources, in the OG-Japan repository.
+
+\paragraph{Households.} Households are economically active from age 20 and can live to 100, so there are $S=80$ overlapping
+cohorts in each year. Within each cohort there are $J=7$ lifetime-income groups. Households choose consumption, labor
+supply and saving each year to maximise lifetime utility, face age-specific mortality risk, and leave bequests. Labor
+supply responds to after-tax wages through a Frisch elasticity, and saving responds to after-tax returns. Population
+dynamics come from Japan's fertility, mortality and immigration rates in the United Nations World Population
+Prospects, so the age structure ages along the transition as Japan's does.
+
+\paragraph{Firms.} A representative firm produces output from capital and labor with a Cobb-Douglas technology with
+capital share $\gamma$. Factor prices equal marginal products, so in the steady state the capital-output ratio is
+$K/Y = \gamma/(r+\delta)$.
+
+\paragraph{Government.} The government levies a progressive labor income tax, a tax on capital income, a payroll tax, a consumption tax, and a corporate income tax. It pays public pensions and other transfers, buys
+goods and services, and issues debt. In OG-Japan the public pension follows OG-Core's earnings-based formula, set up to
+reproduce Japan's two tiers: a floor equal to the basic pension and an earnings-related benefit on top, in yen.
+
+\paragraph{Fiscal closure.} Something in the government budget has to adjust when a reform changes revenue or spending.
+In the steady-state comparisons, government purchases $G$ adjust so that debt stays at its target share of GDP. Along
+the transition path, purchases are held at a fixed share of GDP for the first 20 years, so a reform that saves money
+lowers debt; after that, purchases adjust to return debt to its target. This choice matters for the results, and
+Section~\ref{sec:reforms} reports it next to each finding.
+
+\paragraph{Solution.} The model is solved for a steady state and for the transition path from today's population and
+debt to that steady state. A reform is solved against the same baseline: the baseline solution is the starting guess,
+and the scale factor that maps model units into yen is held at its baseline value.

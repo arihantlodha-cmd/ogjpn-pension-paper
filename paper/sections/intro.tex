@@ -1,0 +1,40 @@
+\section{Introduction}\label{sec:intro}
+
+Japan is one of the oldest societies in the world. Almost three in ten people are 65 or older \citep{statbureau2024},
+public pensions already cost about a tenth of GDP, and general government debt is above twice GDP. How Japan pays for
+the pensions of an ageing population is one of its central policy questions, and the debate keeps returning to three
+levers: a later pension age, a higher consumption tax and lower benefits.
+
+Economists have studied these levers in dynamic general-equilibrium models for a decade.
+\citet{kitao2015} shows that financing Japan's demographic transition with the consumption tax alone would require
+very high rates, and that benefit cuts and a later retirement age lower the required rate substantially. \citet{kitao2017} compares the timing of a cut in pension benefits combined
+with a later retirement age.
+\citet{braunjoines2015} project a fiscal crisis without early action, and \citet{hansenimro2016} find that the required
+fiscal adjustment is very large and that the consumption tax is less distorting than the labor income tax. To our
+knowledge, however, no open-source model of Japan in this framework is maintained and documented so that other
+researchers, students and policy analysts can rerun it, change its assumptions and update it with new data.
+
+This paper introduces OG-Japan, an open-source overlapping-generations model of Japan built on OG-Core \citep{ogcore},
+the engine behind a family of country models, and uses it to compare the three levers. OG-Japan is calibrated to the
+United Nations demographic projections for Japan, to Japan's two-tier public pension in yen and to National Tax Agency
+data on the progressive income tax. Fed this data, the model puts the pension bill at \num{basePenTZero} percent of GDP in the first year of
+the transition, against 10.4 percent in Japan's 2022 budget \citep{mhlwbenefits}, without targeting it. OG-Japan, its data and its documentation are public, and
+the scripts behind this paper are public
+(see Code and data availability).
+
+We make three findings. First, the fiscal effects of the reforms are robust. Raising the pension age to 70 lowers the
+long-run pension bill by \num{ssAgeSeventyPenCutLo} to \num{ssAgeSeventyPenCutHi} points of GDP, and a two-point
+consumption tax increase raises \num{ssCtaxTwelveRevMin} to \num{ssCtaxTwelveRevMax} points of revenue, across
+\num{ssCredSettings} parameter settings (all those tested except risk aversion of 2, whose baseline implies negative government purchases). With the macroeconomic slide approximated, the long-run pension saving at default settings is \num{slSSPenSave} points. Second, the long-run effect on output is small and not robust: its sign depends
+on the labor-supply elasticity and on risk aversion. Third, the transition effects depend on what the
+government does with the money. When the savings pay down debt, the reforms keep the capital stock above its baseline for
+\num{kSpellMin} to \num{kSpellMax} years; the gain peaks around year 20 and then fades, and under all three levers
+capital ends below the baseline. At year 20 households hold less wealth than in the baseline, so the extra capital then
+does not come from their saving. When the savings are spent, capital is lower at year 20 and the output gain is between
+\num{clctaxTwelveYT20} and \num{clrrNinetyYT20} percent. We also find that, over 20 years and per percent of consumption
+lost, the two pension reforms improve the budget more than the consumption tax.
+
+Section~\ref{sec:background} describes Japan's ageing and its pension and tax institutions.
+Section~\ref{sec:model} summarises the model and Section~\ref{sec:calibration} its calibration and validation.
+Section~\ref{sec:reforms} presents the reforms, Section~\ref{sec:robustness} tests their robustness, and
+Section~\ref{sec:limitations} lists what the model leaves out.

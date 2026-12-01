@@ -1,0 +1,21 @@
+\begin{abstract}
+\noindent Japan's public pension bill is about a tenth of GDP while its population keeps ageing. This paper
+introduces OG-Japan, an open-source overlapping-generations model of Japan built on OG-Core and calibrated to United
+Nations demographic projections, Japan's two-tier public pension and National Tax Agency income tax data, and uses it
+to compare three reforms: raising the pension age, raising the consumption tax and lowering pension benefits. Raising
+the pension age from 65 to 70 lowers the long-run pension bill by \num{ssAgeSeventyPenCutLo} to
+\num{ssAgeSeventyPenCutHi} points of GDP across \num{ssCredSettings} parameter settings (excluding one, risk aversion of 2, whose
+baseline is not credible; \num{slSSPenSave} points with the macroeconomic slide approximated), and a two-point consumption tax
+increase raises \num{ssCtaxTwelveRevMin} to \num{ssCtaxTwelveRevMax} points of revenue. The long-run effect of each
+reform on output is small and its sign depends on parameters. What happens along the transition depends on what the
+government does with the money. If it pays down debt, the pension-age reform raises output by \num{ageSeventyYT20}
+percent after 20 years, a gain that peaks around then and mostly fades later; if the money is spent, the gain after
+20 years is \num{clageSeventyYT20} percent. A later pension age that protects pensions already
+in payment saves nothing in its first year. When savings pay down debt, adding a rough version of Japan's automatic benefit trimming to the baseline changes
+the output effects of the three reforms re-solved (of six) little, but makes the pension-age saving smaller. Over 20 years, per percent of consumption lost, the two pension reforms
+improve the budget more than the consumption tax under either choice. OG-Japan is public; code and replication files for this paper are public too.
+
+\medskip\noindent\textbf{Keywords:} pensions, population ageing, fiscal policy, overlapping generations, Japan,
+open-source software\\
+\textbf{JEL codes:} H55, H20, E62, J26
+\end{abstract}

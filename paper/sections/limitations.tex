@@ -1,0 +1,55 @@
+\section{Limitations}\label{sec:limitations}
+
+The results should be read with the following limits in mind.
+
+\paragraph{Fiscal closure.} Every reform result depends on what the government does with the money a reform saves or
+raises. In the baseline, holding purchases at a fixed share of GDP while the pension bill is still below its long-run
+level produces surpluses, and debt falls from 2.0 to \num{baseDebtTTwenty} times GDP in 20 years. Japan has run
+deficits, not surpluses, so this path is an artefact of the closure rule, and the capital gains we attribute to debt
+reduction along the transition depend on it. In the steady state, purchases absorb it; along the transition, it first
+pays down debt. Section~\ref{sec:closure} shows that spending the gain on purchases removes most of the year-20 gains in output and capital. We have not solved closures that cut another tax or raise transfers, which would change
+the consumption and output effects again.
+
+\paragraph{Numerical accuracy.} Across the \num{rcRuns} transitions used here, the resource constraint fails by up to
+\num{rcTwoPct} percent of GDP in two single years, the third and the one in which OG-Core freezes the population. Both
+come from known issues in OG-Core and appear in baseline and reform alike. In every other year the error is at most
+\num{rcOtherPPM} millionths of GDP. We switch off OG-Core's strict accuracy checks so that these two years do not stop
+the solution, which also switches off its check on the household first-order conditions, so we verify those ourselves:
+in every run the largest error is of order $10^{\num{eulerExp}}$. Reaching this needed changes to OG-Core's
+household solver that are not in a release: the retry proposed in OG-Core pull request 1294 and, for the two runs with
+the 10 percent benefit cut, a further retry from a neutral starting point together with a dense rather than a sparse
+Jacobian. For the \num{solverRuns} transitions that had a first solution, we compared the final one with it; the first ones lacked these changes and left some households
+unsolved. The protected-pension and slide runs were solved only with the final code. In that comparison, output, consumption, capital, effective labor, investment, government purchases, debt, tax revenue, pension
+outlays, the interest rate, the wage and household wealth never differ by more than \num{solverMaxDiffPct} percent in
+any year. Other series can differ by more: total hours by about 0.3 percent, and foreign-held capital and net new borrowing, which are
+close to zero, by more in percentage terms.
+
+\paragraph{Calibration targets the model misses.} Consumption is \num{defCYPct} percent of GDP in the model's steady
+state against 53 to 55 percent in the data \citep{wbcons}, and household wealth is high at \num{defBY} times GDP. The high consumption share comes from
+the closure: a steady state with a fixed debt ratio cannot reproduce a government that permanently spends more than it
+collects. As a result, the model raises \num{ctaxModelPerPointTn} trillion yen per point of consumption tax against
+about 3.05 trillion in Japan's fiscal 2024 budget
+\citep{mofbudget2024, ntactax}, an overstatement of about \num{ctaxOverPct} percent.
+
+\paragraph{Openness.} OG-Japan keeps OG-Core's default assumptions on how much new government debt and new capital is
+financed from abroad (40 and 10 percent). Foreign investors held 13.1 percent of Japanese government bonds and treasury bills in June
+2026, and 7.9 percent of bonds alone \citep{mofholdings}, far below the 40 percent default. These are shares of the
+stock of debt, whereas the model parameter is the share of new debt bought from abroad, so they are only a proxy. Setting the foreign share to 12 or 25 percent changes
+the steady-state effects of every reform by at most \num{zetaMaxDiff} points. We have not repeated this check on the
+transition path, where the debt channel matters more.
+
+\paragraph{Population dating and ages.} The model's first period, labelled 2025, uses the United Nations population of
+2024. Household ages follow OG-Core's convention, in which age 65 is the sixty-fifth year of life.
+
+\paragraph{Baseline pension path.} The central baseline leaves out the macroeconomic slide, so its pension bill rises more than the 2024 valuation and earlier official projections show. Section~\ref{sec:slide} gives a rough check with it.
+
+\paragraph{Pension detail.} The pension formula reproduces Japan's two tiers through OG-Core's earnings-based schedule,
+not Japan's exact rules. It leaves out spousal and survivor benefits, the separate treatment of the self-employed, and
+the macroeconomic slide's year-by-year indexation.
+
+\paragraph{Parameters held fixed.} Section~\ref{sec:robustness} varies eight parameters one at a time in the steady
+state. It does not vary several parameters jointly and does not repeat the exercise on the transition path. Risk
+aversion above 2 cannot be tested because OG-Core does not allow it.
+
+\paragraph{Status.} OG-Japan is new, open-source software. Its code, data and documentation are public, and the
+scripts for this paper are public so that others can check and extend these results.

@@ -1,0 +1,14 @@
+\section*{Use of AI tools}
+{\small The author used Claude (Anthropic) extensively to write and debug code, run the analysis, find and check sources
+and draft the text. The author reviewed and approved the paper and takes full responsibility for it.\par}
+
+\section*{Code and data availability}
+OG-Japan is released under the CC0 public-domain dedication at \url{https://github.com/arihantlodha-cmd/OG-JPN}, with
+documentation, tests and continuous integration. It builds on OG-Core \citep{ogcore}: the results use version
+0.24.6 plus later development commits, in three states: the steady-state sensitivity runs use commit
+\texttt{ffcb9ce0}; ten of the twenty transitions add the first household-solver change of
+Section~\ref{sec:limitations} (\texttt{d7350be1}); and the two runs with the 10 percent benefit cut, the four with protected pensions and the four with the slide baseline add the second
+(\texttt{2601205d}). The OG-Core commits are on the \texttt{ogjpn-paper-solver} branch of \url{https://github.com/arihantlodha-cmd/OG-Core}. OG-Japan is at commits \texttt{38502f0} and, for the protected-pension runs, \texttt{535940a}, and for the slide runs \texttt{0af763b}, of its
+\texttt{ageing-lab} branch for the transitions. Demographic data come
+from the United Nations World Population Prospects; tax and fiscal data sources are listed in the documentation. The scripts that generate every number and table in this paper, with the run order, are at
+\url{https://github.com/arihantlodha-cmd/ogjpn-pension-paper}. OG-Japan's public results pages report the protected-pensioner pension-age results.
